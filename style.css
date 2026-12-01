@@ -181,6 +181,7 @@ a, button, .sbtn, .card__link, .chest-btn, .send { cursor: url(rez-cursor.png) 2
   flex: 0 0 clamp(250px, 26vw, 300px);
   scroll-snap-align: start;
   background: var(--cream); color: #222;
+  border: 3px solid var(--ink);
   border-radius: 30px;
   padding: 1.2rem 1.2rem 3.6rem;
   text-transform: none; letter-spacing: 0; font-weight: 400;
