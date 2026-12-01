@@ -121,7 +121,7 @@ a, button, .sbtn, .card__link, .chest-btn, .send { cursor: url(rez-cursor.png) 2
 }
 .social__list { list-style: none; margin: 1.6rem 0 0; padding: 0; width: min(100%, 520px); display: grid; gap: 1.1rem; position: relative; z-index: 2; }
 .sbtn {
-  position: relative; display: grid; grid-template-columns: 17.5% 2.4em 1fr; align-items: center;
+  position: relative; display: grid; grid-template-columns: 17.5% 1fr; align-items: center;
   column-gap: 3.5%;
   aspect-ratio: 900 / 226;
   background-position: center; background-size: 100% 100%; background-repeat: no-repeat;
@@ -139,8 +139,8 @@ a, button, .sbtn, .card__link, .chest-btn, .send { cursor: url(rez-cursor.png) 2
 .sbtn:active { transform: translate(1px, 1px); }
 .sbtn__icon { width: 100%; height: auto; transition: transform .35s ease; }
 .sbtn:hover .sbtn__icon { transform: rotate(-14deg) scale(1.06); }
-.sbtn__count, .sbtn__name { white-space: nowrap; min-width: 0; }
-.sbtn__name { overflow: hidden; }
+.sbtn__name { white-space: nowrap; min-width: 0; }
+.sbtn__name { overflow: hidden; text-align: center; }   /* centered in the space beside the icon */
 @supports (font-size: 1cqw) { .sbtn { font-size: 9.5cqw; } }
 
 .social__pigwrap {
