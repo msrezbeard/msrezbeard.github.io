@@ -315,7 +315,7 @@ a, button, .sbtn, .card__link, .chest-btn, .send { cursor: url(rez-cursor.png) 2
 
   /* slightly larger frame than before, same spacing under the logo */
   .hero__stage { padding-bottom: 2.4rem; }
-  .hero__frame { width: 90%; max-width: 350px; }
+  .hero__frame { width: 82%; max-width: 320px; }
 
   /* about: text only, portrait + diagram are replaced by the crowned dog on the deck */
   .about { padding: 5.5rem 1.6rem 0; }
