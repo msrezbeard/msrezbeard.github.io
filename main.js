@@ -62,7 +62,9 @@ if ('IntersectionObserver' in window) {
     panel.id = 'stackPanel' + i;
     panel.setAttribute('role', 'region');
     panel.setAttribute('aria-labelledby', head.id);
-    const inner = el('div', 'stack__inner');
+    const inner = el('a', 'stack__inner');
+    inner.href = link.getAttribute('href');
+    inner.setAttribute('aria-label', 'Read the post: ' + card.querySelector('h3').textContent);
     const img = el('img');
     img.src = src.getAttribute('src'); img.alt = src.alt; img.loading = 'lazy';
     img.style.objectPosition = src.style.objectPosition;
@@ -70,15 +72,16 @@ if ('IntersectionObserver' in window) {
     inner.appendChild(el('p', 'stack__text', card.querySelector('p').textContent));
     const foot = el('div', 'stack__foot');
     foot.appendChild(el('time', '', card.querySelector('time').textContent));
-    const more = el('a', 'stack__more', 'Read the post');
-    more.href = link.getAttribute('href');
-    foot.appendChild(more);
     inner.appendChild(foot);
     panel.appendChild(inner);
 
     item.appendChild(head); item.appendChild(panel);
     item.head = head;
-    head.addEventListener('click', () => setOpen(item.classList.contains('is-open') ? null : item));
+    // closed card: open it. Already-open card: go to that post.
+    head.addEventListener('click', () => {
+      if (item.classList.contains('is-open')) window.location.href = link.getAttribute('href');
+      else setOpen(item);
+    });
     stack.appendChild(item);
     items.push(item);
   });
