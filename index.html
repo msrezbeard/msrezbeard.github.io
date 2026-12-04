@@ -89,6 +89,11 @@
     <section class="deck" aria-label="Rez on the deck of her ship">
       <img src="rez-deck.webp" width="2200" height="999" loading="lazy"
            alt="Rez standing on a pirate ship deck with labels pointing to her golden eyes, pink nose, mustache and beard, floppy ears, grinch feet and whip tail">
+      <!-- phone-only: crowned Rez peeking over the ship rail -->
+      <div class="mdeck" aria-hidden="true">
+        <img class="mdeck__bg" src="deck-mobile.webp" alt="" width="1200" height="455" loading="lazy">
+        <img class="mdeck__dog" src="dog-crown.webp" alt="" width="600" height="889" loading="lazy">
+      </div>
     </section>
 
     <!-- ============ SOCIAL ============ -->
@@ -118,6 +123,9 @@
         </li>
       </ul>
 
+      <!-- phone-only: gold coins spill over the bottom of the YouTube button -->
+      <img class="social__coins" src="coins-mobile.webp" alt="" width="672" height="239" loading="lazy">
+
       <div class="social__pigwrap"><img class="social__pig" src="pig.webp" alt="A pink pig toy peeking up from below" width="800" height="457" loading="lazy"></div>
     </section>
 
@@ -125,6 +133,7 @@
     <section class="logs" id="logs">
       <h2 class="logs__title">
         <img src="tails-banner.webp" alt="The “Tails” of Ms. Rez Beard" width="1000" height="303" loading="lazy">
+        <span class="logs__text">The “Tails” of Ms. Rez Beard</span>
       </h2>
 
       <!--
@@ -160,6 +169,9 @@
         </article>
       </div>
 
+      <!-- phone-only accordion: main.js builds it from the cards above, so edit posts there -->
+      <div class="stack" id="stack"></div>
+
       <div class="logs__treasure">
         <img src="coins.webp" alt="" width="1800" height="637" loading="lazy">
       </div>
@@ -169,6 +181,7 @@
     <section class="contact" id="contact">
       <div class="contact__top">
         <img class="contact__badge" src="rez-badge.webp" alt="Portrait of Rez looking right at you" width="700" height="576" loading="lazy">
+        <img class="contact__dog" src="dog-walk.webp" alt="" width="480" height="379" loading="lazy">
         <div class="contact__intro">
           <h2>Sniff Us Out</h2>
           <p>Send us a message in a bottle (or use the form below). We’re usually off doing pirate-dog things, so give us up to 5 business days to reply.</p>
@@ -189,7 +202,7 @@
           <label for="email">Email</label>
           <input id="email" name="email" type="email" autocomplete="email" required>
         </div>
-        <div class="field">
+        <div class="field field--subject">
           <label for="subject">Subject</label>
           <input id="subject" name="subject" type="text">
         </div>

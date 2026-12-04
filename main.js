@@ -26,6 +26,67 @@ if ('IntersectionObserver' in window) {
   social.classList.add('is-in');
 }
 
+// ---------- Phone accordion for "The Tails of Ms. Rez Beard" ----------
+// Built from the .card posts above so there is only one place to edit. Shown on phones only (CSS).
+(function () {
+  const stack = document.getElementById('stack');
+  const cards = document.querySelectorAll('.logs__scroller .card');
+  if (!stack || !cards.length) return;
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const items = [];
+
+  function setOpen(target) {
+    items.forEach((it) => {
+      const open = it === target;
+      it.classList.toggle('is-open', open);
+      it.head.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  cards.forEach((card, i) => {
+    const src = card.querySelector('img');
+    const link = card.querySelector('a');
+    const item = el('article', 'stack__item stack__item--' + (i % 3));
+    item.style.setProperty('--far', cards.length - 1 - i);
+    item.style.zIndex = i + 1;
+
+    const head = el('button', 'stack__head');
+    head.type = 'button';
+    head.id = 'stackHead' + i;
+    head.setAttribute('aria-controls', 'stackPanel' + i);
+    head.setAttribute('aria-expanded', 'false');
+    head.appendChild(el('span', 'stack__title', card.querySelector('h3').textContent));
+    head.appendChild(el('span', 'stack__chev'));
+
+    const panel = el('div', 'stack__panel');
+    panel.id = 'stackPanel' + i;
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-labelledby', head.id);
+    const inner = el('div', 'stack__inner');
+    const img = el('img');
+    img.src = src.getAttribute('src'); img.alt = src.alt; img.loading = 'lazy';
+    img.style.objectPosition = src.style.objectPosition;
+    inner.appendChild(img);
+    inner.appendChild(el('p', 'stack__text', card.querySelector('p').textContent));
+    const foot = el('div', 'stack__foot');
+    foot.appendChild(el('time', '', card.querySelector('time').textContent));
+    const more = el('a', 'stack__more', 'Read the post');
+    more.href = link.getAttribute('href');
+    foot.appendChild(more);
+    inner.appendChild(foot);
+    panel.appendChild(inner);
+
+    item.appendChild(head); item.appendChild(panel);
+    item.head = head;
+    head.addEventListener('click', () => setOpen(item.classList.contains('is-open') ? null : item));
+    stack.appendChild(item);
+    items.push(item);
+  });
+
+  setOpen(items[0]);
+  document.querySelector('.logs').classList.add('has-stack');
+})();
+
 // ---------- Contact form (Formspree) ----------
 const form = document.getElementById('contactForm');
 const statusEl = document.getElementById('formStatus');
